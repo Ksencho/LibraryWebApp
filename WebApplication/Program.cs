@@ -20,7 +20,6 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<LibraryContext>();
     db.Database.EnsureCreated();
-    Console.WriteLine("???? ?????? ?????????/???????.");
 }
 
 // Configure the HTTP request pipeline.

@@ -1,21 +1,22 @@
-﻿# Этап сборки
+﻿# Используем SDK для сборки
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
-WORKDIR /app
+WORKDIR /src
 
-# Копируем решение и восстанавливаем зависимости
-COPY *.sln ./
-COPY ClassLibrary/*.csproj ./ClassLibrary/
-COPY WebApplication/*.csproj ./WebApplication/
-RUN dotnet restore
+# Копируем файлы проектов
+COPY ./ClassLibrary/ClassLibrary.csproj ./ClassLibrary/
+COPY ./WebApplication/WebApplication.csproj ./WebApplication/
+
+# Восстанавливаем зависимости только для веб-приложения
+RUN dotnet restore ./WebApplication/WebApplication.csproj
 
 # Копируем остальной код
-COPY . ./
-RUN dotnet publish WebApplication/WebApplication.csproj -c Release -o out
+COPY . .
+
+# Собираем проект
+RUN dotnet publish ./WebApplication/WebApplication.csproj -c Release -o /app/out
 
 # Этап запуска
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
 COPY --from=build /app/out .
-
-EXPOSE 8080
 ENTRYPOINT ["dotnet", "WebApplication.dll"]

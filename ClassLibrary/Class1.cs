@@ -9,17 +9,22 @@ namespace ClassLibrary
         public DbSet<Library> Libraries { get; set; }
         public DbSet<BorrowedBook> BorrowedBooks { get; set; }
 
-        public LibraryContext()
+        //public LibraryContext()
+        //{
+        //     Database.EnsureCreated(); 
+        //}
+
+        public LibraryContext(DbContextOptions<LibraryContext> options) : base(options)
         {
-            // Database.EnsureCreated(); 
+            Database.EnsureCreated();
         }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
-                                   ?? "Host=localhost;Port=5432;Database=Book;Username=postgres;Password=0000";
-            optionsBuilder.UseNpgsql(connectionString);
-        }
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+        //                           ?? "Host=localhost;Port=5432;Database=Book;Username=postgres;Password=0000";
+        //    optionsBuilder.UseNpgsql(connectionString);
+        //}
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

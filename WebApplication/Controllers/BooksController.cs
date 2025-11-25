@@ -12,9 +12,14 @@ public class BooksController : Controller
 {
     private readonly LibraryContext _context;
 
-    public BooksController()
+    //public BooksController()
+    //{
+    //    _context = new LibraryContext();
+    //}
+
+    public BooksController(LibraryContext context)
     {
-        _context = new LibraryContext();
+        _context = context;
     }
 
     // GET: Books

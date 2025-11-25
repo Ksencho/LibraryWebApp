@@ -13,9 +13,14 @@ namespace WebApplication.Controllers
     {
         private readonly LibraryContext _context;
 
-        public LibrariesController()
+        //public LibrariesController()
+        //{
+        //    _context = new LibraryContext();
+        //}
+
+        public LibrariesController(LibraryContext context)
         {
-            _context = new LibraryContext();
+            _context = context;
         }
 
         // GET: Libraries

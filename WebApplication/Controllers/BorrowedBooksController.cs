@@ -8,9 +8,14 @@ public class BorrowedBooksController : Controller
 {
     private readonly LibraryContext _context;
 
-    public BorrowedBooksController()
+    //public BorrowedBooksController()
+    //{
+    //    _context = new LibraryContext(); 
+    //}
+
+    public BorrowedBooksController(LibraryContext context)
     {
-        _context = new LibraryContext(); 
+        _context = context;
     }
 
     // GET: BorrowedBooks
