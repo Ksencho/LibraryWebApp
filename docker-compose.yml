@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+  web:
+    build: ./WebApplication
+    container_name: library_web
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=Book;Username=postgres;Password=0000
+    networks:
+      - library_net
+
+  db:
+    image: postgres:16
+    container_name: library_db
+    environment:
+      POSTGRES_DB: Book
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 0000
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - library_net
+
+volumes:
+  postgres_data:
+
+networks:
+  library_net:

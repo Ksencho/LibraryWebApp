@@ -1,0 +1,66 @@
+﻿@model ClassLibrary.BorrowedBook
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/deleteControllers.css" />
+</head>
+
+<h1>Delete Borrowed Book</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Book Title
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Book.Title)
+        </dd>
+        <dt class="col-sm-2">
+            Book Author
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Book.Author)
+        </dd>
+        <dt class="col-sm-2">
+            Library
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Book.Library.Name)
+        </dd>
+        <dt class="col-sm-2">
+            Reader Name
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Reader.Name)
+        </dd>
+        <dt class="col-sm-2">
+            Borrow Date
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.BorrowDate)
+        </dd>
+        <dt class="col-sm-2">
+            Return Date
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ReturnDate)
+        </dd>
+    </dl>
+</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="BookId" />
+    <input type="hidden" asp-for="ReaderId" />
+    <input type="hidden" asp-for="BorrowDate" />
+    <div class="button-group">
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Back to Borrowed Book</a>
+    </div>
+</form>
+

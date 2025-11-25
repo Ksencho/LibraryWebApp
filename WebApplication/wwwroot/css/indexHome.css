@@ -1,0 +1,67 @@
+﻿body {
+    background: linear-gradient(45deg, #ff6b81, #ffd700); 
+    background-size: 400% 400%;
+    transition: background 4s ease-in-out; 
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    margin: 0;
+    height: 100vh; 
+}
+
+    body:hover {
+        background: linear-gradient(45deg, #ffcccb, #ff4500); 
+    }
+
+h1 {
+    font-size: 100px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 2s ease, transform 2s ease;
+}
+
+body:hover h1 {
+    opacity: 1;
+    transform: scale(1);
+}
+
+a {
+    text-decoration: none;
+    color: #ff6b81;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: 2px solid #ff6b81;
+    border-radius: 30px;
+    margin-top: 20px;
+    display: inline-block;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+    a:hover {
+        background-color: #ff6b81;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+
+body:hover a {
+    opacity: 1;
+}
+
+
+.navbar-brand {
+    color: #ff6b81;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: 2px solid #ff6b81;
+    border-radius: 30px;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+    .navbar-brand:hover {
+        background-color: #ff6b81;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+
+

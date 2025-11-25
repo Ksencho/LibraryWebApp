@@ -1,0 +1,17 @@
+﻿# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Сборочные файлы
+bin/
+obj/
+out/
+
+# Docker
+*.log
+docker-compose.override.yml
+
+# IDE
+*.dbmdl
+*.vscode/

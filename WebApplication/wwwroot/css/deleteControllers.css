@@ -1,0 +1,129 @@
+﻿body {
+    background: linear-gradient(45deg, #ff4500, #dc143c);
+    background-size: 400% 400%;
+    transition: background 4s ease-in-out;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    margin: 0;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px; 
+}
+
+.btn-danger, .btn-secondary {
+    margin: 0;
+}
+
+    body:hover {
+        background: linear-gradient(45deg, #ff6347, #ff4500);
+    }
+
+h1 {
+    margin-top: 3vh;
+    font-size: 60px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 2s ease, transform 2s ease;
+}
+
+body:hover h1 {
+    opacity: 1;
+    transform: scale(1);
+}
+
+h3 {
+    font-size: 24px;
+    color: #ffd700;
+    margin: 10px 0 20px;
+}
+
+dl {
+    text-align: left;
+    margin: 20px auto;
+    width: 60%;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+dt {
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+dd {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #ddd;
+}
+
+.btn-danger {
+    background-color: #ff4500;
+    border: 2px solid #ff4500;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px; 
+    font-size: 1em;
+    transition: background-color 0.3s, color 0.3s;
+    cursor: pointer;
+}
+
+    .btn-danger:hover {
+        background-color: #dc143c;
+        color: white;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 1em;
+    transition: background-color 0.3s, color 0.3s;
+    text-decoration: none;
+}
+
+    .btn-secondary:hover {
+        background-color: #fff;
+        color: #ff4500;
+        text-decoration: none;
+    }
+
+.back-button {
+    margin-top: 20px;
+    text-align: center;
+}
+
+a {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 16px;
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 20px;
+    border: 2px solid #fff;
+    border-radius: 30px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+    a:hover {
+        background-color: #ff4500;
+        color: #fff;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+
+.navbar {
+    display: none;
+}

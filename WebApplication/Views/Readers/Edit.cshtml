@@ -1,0 +1,39 @@
+﻿@model ClassLibrary.Reader
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/editControllers.css" />
+</head>
+
+<h1>Edit Reader</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MembershipDate" class="control-label"></label>
+                <input asp-for="MembershipDate" class="form-control" />
+                <span asp-validation-for="MembershipDate" class="text-danger"></span>
+            </div>
+            <div class="button-group">
+				<button type="submit" class="btn btn-primary">Save</button>
+				<a href="@Url.Action("Index")" class="btn btn-secondary">Back to Readers</a>
+			</div>
+		</form>
+	</div>
+</div>
+

@@ -1,0 +1,58 @@
+﻿@model ClassLibrary.Book
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/deleteControllers.css" />
+</head>
+
+<h1>Delete Book</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Author)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Author)
+        </dd>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Year)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Year)
+        </dd>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.ISBN)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.ISBN)
+        </dd>
+        <dt class="col-sm-4">
+            @Html.DisplayNameFor(model => model.Library)
+        </dt>
+        <dd class="col-sm-8">
+            @Html.DisplayFor(model => model.Library.Name)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="button-group">
+            <input type="submit" value="Delete" class="btn btn-danger" />
+            <a asp-action="Index" class="btn btn-secondary">Back to Book List</a>
+        </div>
+    </form>
+</div>
